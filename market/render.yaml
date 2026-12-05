@@ -1,0 +1,24 @@
+# Render blueprint. The tracker keeps its price history in SQLite, so it needs a
+# persistent disk — that requires a paid instance (the free plan wipes the disk
+# on every deploy and sleeps when idle, which would also stop the scheduler).
+services:
+  - type: web
+    name: sourcing-tracker
+    runtime: docker
+    plan: starter
+    healthCheckPath: /healthz
+    disk:
+      name: tracker-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: TRACKER_DATA_DIR
+        value: /data
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true

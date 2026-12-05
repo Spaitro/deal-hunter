@@ -1,0 +1,6 @@
+# Everything the cloud scan needs (GitHub Actions). Browsers are NOT installed in the
+# cloud: stores that need them fall back to their search links.
+fastapi>=0.115
+httpx>=0.27
+scrapling[fetchers]>=0.4.15
+camoufox>=0.5

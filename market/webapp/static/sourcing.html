@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#04060a">
+<title>Sourcing — best UAE price for any product</title>
+<link rel="stylesheet" href="/static/styles.css">
+<style>
+.source-wrap h1 { font-size: 26px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-bright); }
+.source-wrap h1 .muted { font-size: 12px; letter-spacing: 0.14em; }
+#srv-warn { border-left: 3px solid var(--bad); }
+#out .verdict ul { margin: 6px 0 0 18px; }
+#out .verdict .best { font-size: 20px; font-weight: 800; color: var(--text-bright); }
+#out a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="boot" id="boot" aria-hidden="true"><div class="boot-inner">SOURCING // UPLINK<div class="boot-bar"><i></i></div></div></div>
+<div class="source-wrap">
+  <a class="back" href="/">← Atlas catalog</a>
+  <div id="srv-warn" class="verdict" hidden style="background:#450a0a;border-color:#dc2626">
+    <h3 style="color:#fca5a5">Server not reachable</h3>
+    <div>Live sourcing needs the backend running. In the project folder run:</div>
+    <pre style="background:#000;padding:8px;border-radius:8px">./start.sh</pre>
+    <div class="muted">then reopen this page at <span id="srv-url">http://127.0.0.1:8770/sourcing</span>.</div>
+  </div>
+  <h1>UAE Sourcing <span class="muted" style="font-size:15px">live best-price across 34 stores</span></h1>
+  <p class="muted">Type a product — e.g. <em>RTX 4060</em>, <em>Ryzen 7 9800X3D</em>, <em>DualSense white</em> — and every store is searched live, prices normalised to AED, cheapest highlighted.</p>
+
+  <div class="source-hero">
+    <input id="q" type="search" autocomplete="off" placeholder="Product name…  (Enter to source)">
+    <button id="go" class="go">Find best price</button>
+  </div>
+  <div id="store-pick" class="store-pick"></div>
+
+  <div id="out"></div>
+</div>
+<footer class="frame-foot" aria-hidden="true"><span><span class="dot"></span>UPLINK LIVE</span><span>ATLAS // SOURCING</span><span class="spacer"></span><span>34 STORES · AED.NORM</span></footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const picked = new Set();
+
+async function stores() {
+  let data;
+  try {
+    const r = await fetch('/api/sourcing/stores');
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    data = await r.json();
+  } catch (e) {
+    $('srv-warn').hidden = false;
+    $('srv-url').textContent = location.origin + '/sourcing';
+    $('store-pick').innerHTML = '<span class="muted">Store list unavailable offline.</span>';
+    return;
+  }
+  const box = $('store-pick');
+  box.innerHTML = '';
+  data.stores.forEach(s => {
+    const b = document.createElement('button');
+    b.className = 'chip active';
+    b.textContent = (s.live ? '● ' : '○ ') + s.name;
+    b.title = s.live ? 'searched live' : ('browser link — ' + (s.note || ''));
+    b.onclick = () => {
+      if (picked.has(s.key)) { picked.delete(s.key); b.classList.remove('active'); }
+      else { picked.add(s.key); b.classList.add('active'); }
+    };
+    picked.add(s.key);
+    box.appendChild(b);
+  });
+}
+
+function fmt(n, usd) {
+  if (n == null) return '—';
+  const aed = 'AED ' + Number(n).toLocaleString('en-AE', {minimumFractionDigits: 2});
+  return usd == null ? aed : aed + ' <span class="muted">($' + Number(usd).toLocaleString('en-US', {minimumFractionDigits: 2}) + ')</span>';
+}
+
+async function run() {
+  const q = $('q').value.trim();
+  if (!q) return;
+  const btn = $('go');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin">⟳</span> Searching ' + (picked.size || 'all') + ' stores…';
+  $('out').innerHTML = '<p class="muted">Querying live search on all stores in parallel…</p>';
+  try {
+    const params = new URLSearchParams({ q, limit: 8 });
+    if (picked.size) params.set('stores', [...picked].join(','));
+    const r = await fetch('/api/sourcing/search?' + params);
+    const data = await r.json();
+    render(data);
+  } catch (e) {
+    $('out').innerHTML = '<p>Search failed: ' + e + '</p>';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Find best price';
+  }
+}
+
+function render(data) {
+  window.__USD_RATE__ = data.usd_rate || 0.27;
+  const v = data.verdict || {};
+  const bestKey = v.cheapest ? v.cheapest.store + '|' + v.cheapest.name : null;
+  let html = '<div class="verdict"><h3>Verdict — “' + escapeHtml(data.query) + '”</h3><ul>';
+  (v.lines || []).forEach(l => { html += '<li>' + escapeHtml(l) + '</li>'; });
+  html += '</ul><div class="muted">' + data.searched_at + (data.cached ? ' · cached' : ' · live') + '</div></div>';
+
+  const priced = data.hits.filter(h => h.price != null);
+  const unpriced = data.hits.filter(h => h.price == null);
+  if (priced.length) {
+    html += '<table class="src"><tr><th></th><th>Product</th><th>Store</th><th>Price</th><th>Stock</th><th></th></tr>';
+    priced.forEach(h => {
+      const isBest = (h.store + '|' + h.name) === bestKey;
+      html += '<tr' + (isBest ? ' class="cheapest"' : '') + '>'
+        + '<td>' + (h.image ? '<img class="thumb" loading="lazy" src="' + escapeHtml(h.image) + '">' : '') + '</td>'
+        + '<td>' + escapeHtml(h.name) + (isBest ? ' <span class="pill live">CHEAPEST</span>' : '')
+        + (h.note ? '<br><span class="muted" style="font-size:12px">' + escapeHtml(h.note) + '</span>' : '') + '</td>'
+        + '<td>' + escapeHtml(h.store_name) + '</td>'
+        + '<td class="price">' + fmt(h.price, h.usd)
+        + (h.compare_at_price && h.compare_at_price > h.price
+            ? ' <span class="muted"><s>' + fmt(h.compare_at_price, h.compare_at_price * (window.__USD_RATE__ || 0.27)) + '</s></span>' : '')
+        + '</td>'
+        + '<td>' + (h.in_stock === true ? '✓' : h.in_stock === false ? '✗' : '<span class="muted">?</span>') + '</td>'
+        + '<td><a href="' + escapeHtml(h.url) + '" target="_blank" rel="noopener">buy →</a></td></tr>';
+    });
+    html += '</table>';
+  } else {
+    html += '<p>No live prices — use the browser links below.</p>';
+  }
+
+  const links = Object.values(data.stores || {}).filter(s => !s.priced);
+  if (links.length || unpriced.length) {
+    html += '<div class="browser-links"><h3>Open in your browser</h3><p class="muted">These stores block servers (bot-wall / JS-only search), so open their own search pages:</p><ul>';
+    links.forEach(s => { html += '<li><a target="_blank" rel="noopener" href="' + escapeHtml(s.search_page) + '">' + escapeHtml(s.name) + '</a></li>'; });
+    html += '</ul></div>';
+  }
+  $('out').innerHTML = html;
+}
+
+function escapeHtml(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+$('go').onclick = run;
+$('q').addEventListener('keydown', e => { if (e.key === 'Enter') run(); });
+stores();
+</script>
+</body>
+</html>

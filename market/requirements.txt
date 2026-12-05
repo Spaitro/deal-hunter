@@ -1,0 +1,8 @@
+# Fetching + scraping stack: Scrapling + Camoufox ONLY.
+# (No requests / BeautifulSoup / lxml as direct deps — Scrapling brings its own parser.)
+scrapling[fetchers]>=0.4.15
+camoufox>=0.5
+
+# Price tracker web app (tracker/)
+fastapi>=0.115
+uvicorn[standard]>=0.30

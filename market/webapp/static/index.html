@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#04060a">
+<title>Atlas — cross-store catalog compare</title>
+<link rel="preconnect" href="https://pcmaster.ly">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="boot" id="boot" aria-hidden="true"><div class="boot-inner">ATLAS // INITIALIZING<div class="boot-bar"><i></i></div></div></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">◈</span>
+    <div>
+      <h1>Atlas</h1>
+      <p>cross-store catalog compare</p>
+    </div>
+  </div>
+
+  <div class="search">
+    <input id="q" type="search" autocomplete="off" placeholder="Search 533 products — name, brand, spec, SKU…">
+    <kbd>/</kbd>
+  </div>
+
+  <div class="top-actions">
+    <a id="sourcing-link" class="btn primary" href="/sourcing" title="Live best-price search across 34 stores">⚡ UAE Sourcing</a>
+    <script>
+    // The offline bundle (catalog.html) opens via file://, where "/sourcing"
+    // would resolve to file:///sourcing. Point it at the live server instead.
+    (function () {
+      if (location.protocol === 'file:') {
+        var base = window.__SERVER_URL__ || 'http://127.0.0.1:8770';
+        document.getElementById('sourcing-link').href = base + '/sourcing';
+      }
+    })();
+    </script>
+    <label class="rate" title="Used to normalise LYD prices into USD for comparison">
+      1 USD =
+      <input id="rate" type="number" min="0.1" max="100" step="0.1" value="10">
+      LYD
+    </label>
+    <div class="fetch">
+      <button id="fetch-all" class="btn primary">⟳ Fetch all</button>
+      <div class="fetch-menu">
+        <button class="btn ghost" data-fetch="pcmaster" title="pcmaster.ly">PC Master</button>
+        <button class="btn ghost" data-fetch="shopmmi" title="shopmmi.com">Shop MMI</button>
+        <button class="btn ghost" data-fetch="crown" title="crown.ly">Crown</button>
+        <button class="btn ghost" data-fetch="gamearena" title="gamearena.ly">Game Arena</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div id="banner" class="banner" hidden></div>
+
+<section class="stats" id="stats"></section>
+
+<main>
+  <aside class="filters">
+    <div class="filter-block">
+      <h3>Store</h3>
+      <div id="store-filters" class="chips"></div>
+    </div>
+    <div class="filter-block">
+      <h3>Availability</h3>
+      <div class="chips" id="stock-filters">
+        <button class="chip" data-stock="">All</button>
+        <button class="chip" data-stock="in">In stock</button>
+        <button class="chip" data-stock="out">Out of stock</button>
+      </div>
+    </div>
+    <div class="filter-block">
+      <h3>Category</h3>
+      <select id="category"></select>
+    </div>
+    <div class="filter-block">
+      <h3>Brand</h3>
+      <select id="brand"><option value="">All brands</option></select>
+    </div>
+    <div class="filter-block">
+      <h3>Max price (USD)</h3>
+      <input id="max-price" type="range" min="0" max="3000" step="50" value="3000">
+      <output id="max-price-out">$3000</output>
+    </div>
+    <div class="filter-block">
+      <h3>Sort</h3>
+      <select id="sort">
+        <option value="relevance">Best match</option>
+        <option value="matches">Most cross-store matches</option>
+        <option value="price_asc">Price: low → high</option>
+        <option value="price_desc">Price: high → low</option>
+        <option value="name">Name A→Z</option>
+        <option value="stock">In stock first</option>
+      </select>
+    </div>
+    <button id="only-dupes" class="btn wide">★ Same product in multiple stores</button>
+    <button id="reset" class="btn ghost wide">Reset filters</button>
+  </aside>
+
+  <section class="results">
+    <div class="results-head">
+      <div>
+        <strong id="count">—</strong> products
+        <span id="active-filters" class="muted"></span>
+      </div>
+      <div class="view-toggle">
+        <button class="chip active" data-view="table">Table</button>
+        <button class="chip" data-view="grid">Grid</button>
+        <button class="chip" data-view="kings">👑 Kings</button>
+      </div>
+    </div>
+    <div id="grid" class="grid" hidden></div>
+    <div id="table-wrap" class="table-wrap"></div>
+    <div id="kings" class="kings" hidden></div>
+    <div class="pager" id="pager"></div>
+  </section>
+</main>
+
+<!-- compare tray -->
+<div id="tray" class="tray" hidden>
+  <div class="tray-items" id="tray-items"></div>
+  <div class="tray-actions">
+    <button id="tray-clear" class="btn ghost">Clear</button>
+    <button id="tray-compare" class="btn primary">Compare <span id="tray-count">0</span></button>
+  </div>
+</div>
+
+<!-- product drawer -->
+<div id="drawer" class="drawer" hidden>
+  <div class="drawer-panel" id="drawer-panel"></div>
+</div>
+
+<!-- compare modal -->
+<div id="modal" class="modal" hidden>
+  <div class="modal-panel" id="modal-panel"></div>
+</div>
+
+<!-- fetch console -->
+<div id="console" class="console" hidden>
+  <div class="console-head">
+    <strong id="console-title">Fetching…</strong>
+    <button id="console-close" class="btn ghost">Hide</button>
+  </div>
+  <pre id="console-log"></pre>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<footer class="frame-foot" aria-hidden="true"><span><span class="dot"></span>LINK STABLE</span><span>ATLAS // CATALOG DECK</span><span class="spacer"></span><span>MEM.OK · GRID.SYNCED</span></footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

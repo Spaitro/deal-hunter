@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+out/images/
+.rate.json
+catalog.html
+.env
+var/
+# Cloned upstreams are dev reference only — Docker installs from PyPI instead.
+/vendor/
