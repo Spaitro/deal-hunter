@@ -18,11 +18,16 @@ concurrency:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
 
 jobs:
   scan:
     runs-on: ubuntu-latest
     timeout-minutes: 75
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
     env:
       BESTBUY_API_KEY: ${{ secrets.BESTBUY_API_KEY }}
       NTFY_URL: ${{ secrets.NTFY_URL }}
@@ -63,9 +68,11 @@ jobs:
         if: env.CLOUDFLARE_API_TOKEN != ''
         run: npx --yes wrangler@3 pages deploy state/site --project-name="$PAGES_PROJECT" --branch=main --commit-dirty=true
 
-      - name: Keep the built site (download it from the run page)
-        uses: actions/upload-artifact@v4
+      - name: Publish to GitHub Pages
+        uses: actions/upload-pages-artifact@v3
         with:
-          name: site
           path: state/site
-          retention-days: 2
+          retention-days: 1
+
+      - id: pages
+        uses: actions/deploy-pages@v4
