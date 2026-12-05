@@ -1,0 +1,92 @@
+category,category_key,brand,name,description,price_min,price_max,price_note
+PC Cases,case,Game Arena,Game Arena CGX385 PHOBOS Black,"High-End LCD ATX Large Case, curved glass, front LCD screen",1300,,
+PC Cases,case,Game Arena,Game Arena CGX380 TANKER White,"Curved glass design, front monitoring screen, 420mm GPU support",750,,
+PC Cases,case,Game Arena,Game Arena CGX370 ANDROMEDA White,"Dual tempered glass ""fish tank"" panoramic view, 360mm AIO",515,,
+PC Cases,case,Game Arena,Game Arena CGX360 EXTEND White,"High airflow mesh, ARGB strip, up to 405mm GPU",450,,approximate price
+PC Cases,case,Game Arena,Game Arena CG210BD Hybrid Black,"Hinged tempered glass door, ATX/mATX, 165mm cooler support",363,,
+PC Cases,case,Game Arena,Game Arena Orbit Front Glass Black,"Mid-tower, front glass panel, RGB lighting strip, ATX",300,,
+PC Cases,case,Game Arena,Game Arena CG200 VENUS Black,"Compact ATX/mATX chassis, 360mm front / 240mm top radiator",250,,
+Power Supplies,psu,Game Arena,Game Arena SP1250 URANIUM,"1250W Extreme Tier, PCIe 5.0 / ATX 3.0 ready",1400,,
+Power Supplies,psu,Game Arena,Game Arena SP850 TITANCORE,"850W High-end, gold efficiency class",600,,
+Power Supplies,psu,Game Arena,Game Arena SP600RGB THUNDER 600W,"600W, 80 Plus Bronze certified, APFC, RGB lighting",636,,
+Power Supplies,psu,Game Arena,Game Arena SP650 MJOLNIR / MJOLNIR II,"Rated 600W / Max 650W, Japanese/Taiwanese capacitors",460,536,price varies by version (MJOLNIR / MJOLNIR II)
+Power Supplies,psu,Game Arena,Game Arena SP666 DYNEEMA 550W,"550W continuous (650W peak), full OVP/OPP protection",464,,
+Power Supplies,psu,Game Arena,Game Arena BP550 / BP550 V2 BEPOWER,"500W-550W Budget tier, CapXon / Teapo capacitors",280,410,price varies by version (BP550 / BP550 V2)
+Power Supplies,psu,Game Arena,Game Arena BP500 BEPOWER 500W,500W entry-level system power unit,391,,
+Motherboards,motherboard,Game Arena,Game Arena B660M EXTRA,Intel LGA 1700 (12th/13th/14th Gen Core CPUs),1250,,
+Motherboards,motherboard,Game Arena,Game Arena B650M DURAY,AMD AM5 Socket (Ryzen 7000/8000/9000 series),900,,
+Motherboards,motherboard,Game Arena,Game Arena H610M DA ADVONE,Intel LGA 1700 budget/mid-range motherboard,650,,
+Motherboards,motherboard,Game Arena,Game Arena A520M DURAY,AMD AM4 Socket (Ryzen 3000/4000/5000 series),650,,
+Coolers,cooling,Game Arena,Game Arena CLX360 Antartica Dual Towers,"6 Heatpipes, dual tower high-TDP CPU air cooler",370,,
+RAM,ram,Game Arena,GameArena DDR5 32GB 5600MHz,DDR5 single stick (Overclockable up to 6000MHz CL36),6000,,
+RAM,ram,Game Arena,GameArena DDR5 16GB 5600MHz,DDR5 single stick (Overclockable up to 6000MHz CL36),3000,,
+RAM,ram,Game Arena,GameArena 700TY Series X 16GB,"16GB DDR4 3200MHz, aluminum heat spreader (Micron chips)",1270,1320,"price varies 1,270 - 1,320"
+RAM,ram,Game Arena,GameArena 700TY Series X 8GB,"8GB DDR4 3200MHz, aluminum heat spreader (Micron chips)",620,700,price varies 620 - 700
+RAM,ram,Game Arena,GameArena Basic DDR4 16GB,"16GB DDR4 3200MHz, Micron chips",1300,,
+RAM,ram,Game Arena,GameArena Basic DDR4 8GB,"8GB DDR4 3200MHz, Micron chips",680,,
+Storage (NVMe),storage,Game Arena,Game Arena ND2TG4 Gen 4,"2TB PCIe 4.0 NVMe SSD, up to 7000 MB/s (Micron)",2600,,
+Storage (NVMe),storage,Game Arena,Game Arena ND1TG4 Gen 4,"1TB PCIe 4.0 NVMe SSD, up to 7000 MB/s (Micron)",2167,,
+Storage (NVMe),storage,Game Arena,Game Arena ND1T BLINK,"1TB PCIe 3.0 NVMe SSD, up to 3150 MB/s",1850,,
+Storage (NVMe),storage,Game Arena,Game Arena ND512 BLINK,"512GB PCIe 3.0 NVMe SSD, up to 3150 MB/s",1110,,
+Storage (NVMe),storage,Game Arena,Game Arena ND256 BLINK,"256GB PCIe 3.0 NVMe SSD, up to 3150 MB/s",660,,
+Storage (SATA),storage,Game Arena,Game Arena SD2T BLINK,"2TB 2.5"" SATA SSD, 550 MB/s",2300,,
+Storage (SATA),storage,Game Arena,Game Arena SD1T BLINK,"1TB 2.5"" SATA SSD, 550 MB/s",1300,,
+Storage (SATA),storage,Game Arena,Game Arena SD512 BLINK,"512GB 2.5"" SATA SSD, 550 MB/s",945,,
+Storage (SATA),storage,Game Arena,Game Arena SD256 BLINK,"256GB 2.5"" SATA SSD, 550 MB/s",520,,
+Storage (SATA),storage,Game Arena,Game Arena SD240 BLINK with DRAM,"240GB 2.5"" SATA SSD with dedicated DRAM cache",363,,
+All-in-One PC,desktop,Game Arena,Game Arena AION AO115-IRIS,"All-in-One PC, Intel Core i5-1135G7, Iris Xe graphics",4990,,
+All-in-One PC,desktop,Game Arena,Game Arena AION AO113-UHD,"All-in-One PC, Intel Core i3-1115G4, UHD graphics",3850,,
+Mice,mouse,Game Arena,GameArena SX669 SAVAGE Wireless,"PixArt high-end optical sensor, ultralight, Black / White",238,,
+Mice,mouse,Game Arena,GameArena SX669 SAVAGE Wired,"High-grade lightweight braided wired mouse, Black / White",150,,
+Mice,mouse,Game Arena,GameArena SX666 BLOODBATH / 82g,"PixArt 3389 sensor (16,000 DPI), ergonomic lightweight",282,,
+Mice,mouse,Game Arena,GameArena X1 Buzz,"Ultralight 55g honeycomb chassis, PixArt 3325 (10,000 DPI)",200,,
+Mice,mouse,Game Arena,GameArena SX6 HEXA,"79g ultralight, PixArt 3327 sensor",180,,
+Mice,mouse,Game Arena,GameArena X10 BudgePro,"High tracking speed 60 IPS, optical budget gaming mouse",107,,
+Keyboards,keyboard,Game Arena,Game Arena GKX68 MAGNUM,"Magnetic Silver switches, rapid trigger, programmable RGB",342,,
+Keyboards,keyboard,Game Arena,Game Arena GK1004 HASTE,"High-end Red switches mechanical gaming keyboard, full RGB",400,,
+Keyboards,keyboard,Game Arena,Game Arena GK14 CLICH,"Brown mechanical switches (50M clicks lifetime), Rainbow LED",263,,
+Keyboards,keyboard,Game Arena,Game Arena GK87 TACTIC,"Tenkeyless (87 keys) Brown mechanical switches, Black / White",220,,approximate price
+Bundle,accessory,Game Arena,Game Arena 4-in-1 Combo,Keyboard (anti-ghosting) + Mouse + Headset + Mousepad,324,,
+Headsets,headset,Game Arena,GameArena SMH24 ROYAL Wireless,"53mm Neodymium drivers, 2.4GHz + BT (15ms delay), 150h battery",500,,
+Headsets,headset,Game Arena,Game Arena SMH2 ROYAL II,"53mm drivers, high dynamic range, memory foam ear cups",550,,
+Headsets,headset,Game Arena,GameArena PH1 RACE 7.1,"50mm dynamic drivers, 7.1 virtual surround sound, USB",223.4,,
+Headsets,headset,Game Arena,GameArena PH10 WORTH V2 7.1,"Enhanced virtual 7.1 surround sound, lightweight",158,,
+Headsets,headset,Game Arena,GameArena PH10 WORTH 7.1,"Programmable sound profiles, virtual 7.1 audio",196,,
+Microphones,microphone,Game Arena,GameArena MC96 GAST + Phantom Power,XLR studio condenser mic + 48V phantom power kit,420,,
+Microphones,microphone,Game Arena,Game Arena MC99 OMNI RGB,Dual capsule Type-C studio microphone with onboard RGB,320,,
+Microphones,microphone,Game Arena,Game Arena MC9,"Cardioid streaming mic, shock mount",233,,
+Microphones,microphone,Game Arena,Game Arena MC9 PRO,Low-noise plug-and-play USB streaming mic,182,,
+Microphones,microphone,Game Arena,Game Arena MCW2 Wireless Dual Mics,2x Wireless clip-on mics + charging case (Type-C / Lightning),130,,
+Microphones,microphone,Game Arena,Game Arena MCW1 Wireless Dual Mics,2x Wireless clip-on microphones (Type-C receiver),90,,
+Controllers,gamepad,Game Arena,Game Arena CN24 LINA Wireless,Multi-platform wireless gaming controller,180,,approximate price
+Controllers,gamepad,Game Arena,Game Arena CN11 GRIP Wired,Ergonomic textured PC/Console wired controller,95,,approximate price
+Monitors,monitor,Game Arena,"Game Arena GM7241 LIGHTSPEED2 27""","27-inch 2K 1440p, Fast IPS, 240Hz, 1ms response",1850,,approximate price
+Monitors,monitor,Game Arena,Game Arena GM280 BEXER 22'',"22-inch 1080p FHD, VA panel, 100Hz, 5ms",828.75,,
+Monitor Arm,accessory,Game Arena,Game Arena Double Monitor Arm,"Heavy-duty dual gas spring arm (supports up to 9kg each, 360 deg)",260,,approximate price
+Chairs,chair,Game Arena,Game Arena CH25 PUDGE Cold Mold Foam,"High-density cold-cured mold foam, Black or Black & White",765,850,765 - 850 depending on color
+Desks,furniture,Game Arena,Game Arena Double Shelves Gaming Desk 140x70,140x70x73cm carbon-finish desk with dual peripheral shelves,662,,
+Desks,furniture,Game Arena,Game Arena Double Layers Gaming Desk 140x70,140x70x73cm reinforced double layer structure,636,,
+Desks,furniture,Game Arena,Game Arena Single Layer Gaming Desk 120x60,120x60x73cm compact gaming workstation,454,,
+Desks,furniture,Game Arena,Game Arena Double Layers Raw Wood Desk 120x60,120x60x73cm dual layer natural wood finish,140,,
+Lighting,accessory,Game Arena,Game Arena RGBIC Neon Strip 5m IP67,"Flexible neon light strip, Bluetooth app control, waterproof",240,,
+Lighting,accessory,Game Arena,Game Arena 5m RGB 5050 LED Strip Bluetooth,5050 RGB lighting strip with Bluetooth sync,115,,
+Lighting,accessory,Game Arena,Game Arena 5m RGB 5050 LED Strip 44-Key,5050 RGB strip with IR remote,127.5,,
+Accessories,accessory,Game Arena,Game Arena Aluminum Headset Stand,"Solid aluminum base, anti-slip rubber padding (Black / White)",45,,
+Accessories,accessory,Game Arena,Game Arena Blue Light Blocking Glasses 15927,Anti-fatigue photochromic computer lenses,63,,
+Accessories,accessory,Game Arena,Game Arena Gaming Arm Sleeve (Printed),Friction-reduction compression esports arm sleeve,32,,
+Accessories,accessory,Game Arena,Game Arena 3D Wall Panel PVC 50x50cm,Diamond 3D acoustic/aesthetic wall decor panel,23,,
+Accessories,accessory,Game Arena,Game Arena PUBG Collectible Keychains,Metal replica merchandise,19.6,,
+Processors (Intel),cpu,Intel,Intel Core i3-14100,"LGA 1700, stocked via BYORIG custom configurator",1440,,baseline starting price
+Processors (Intel),cpu,Intel,Intel Core i5-12400F,"LGA 1700, stocked via BYORIG custom configurator",,,stocked via BYORIG configurator; price not listed
+Processors (Intel),cpu,Intel,Intel Core i5-13400,"LGA 1700, stocked via BYORIG custom configurator",,,stocked via BYORIG configurator; price not listed
+Processors (Intel),cpu,Intel,Intel Core i5-14600K,"LGA 1700, stocked via BYORIG custom configurator",,,stocked via BYORIG configurator; price not listed
+Processors (Intel),cpu,Intel,Intel Core i7-14700K,"LGA 1700, stocked via BYORIG custom configurator",,,stocked via BYORIG configurator; price not listed
+Processors (Intel),cpu,Intel,Intel Core i9-14900K,"LGA 1700, stocked via BYORIG custom configurator",3300,,"baseline price; 3,300 and up"
+Processors (AMD),cpu,AMD,AMD Ryzen 5 3600,"AM4, stocked via BYORIG custom configurator",850,,lowest Ryzen 5 baseline starting price
+Processors (AMD),cpu,AMD,AMD Ryzen 5 5600X,"AM4, stocked via BYORIG custom configurator",,,stocked via BYORIG configurator; price not listed
+Processors (AMD),cpu,AMD,AMD Ryzen 7 5700X3D,"AM4, stocked via BYORIG custom configurator",,,stocked via BYORIG configurator; price not listed
+Processors (AMD),cpu,AMD,AMD Ryzen 7 7800X3D,"AM5, stocked via BYORIG custom configurator",2800,,"baseline price; 2,800 and up"
+Graphics Cards,gpu,NVIDIA,NVIDIA GeForce RTX 3050 Single Fan,"8GB, stocked via BYORIG custom configurator",1806,,"baseline price, approximate"
+Graphics Cards,gpu,NVIDIA,NVIDIA GeForce RTX 4060 8GB,"8GB, stocked via BYORIG custom configurator",2752,,"baseline price, approximate"
+Graphics Cards,gpu,NVIDIA,NVIDIA GeForce RTX 5050 8GB,"8GB, stocked via BYORIG custom configurator",2881,,baseline price; range covers 5050/5060 listings
+Graphics Cards,gpu,NVIDIA,NVIDIA GeForce RTX 5060 8GB,"8GB, stocked via BYORIG custom configurator",3526,,baseline price; range covers 5050/5060 listings

@@ -67,7 +67,9 @@ def main() -> int:
         "market": lambda: run([py, "cloud/run_market.py", "--state", str(state), "--out", str(site / "market")],
                               TIMEOUT["market"]),
         "catalog": lambda: (
-            run([py, "main.py", "--out", "out", "--no-site"], TIMEOUT["catalog"], cwd=ROOT / "market")
+            # a single failing store makes the archiver exit non-zero; build from whatever it saved
+            (run([py, "main.py", "--out", "out", "--no-site"], TIMEOUT["catalog"], cwd=ROOT / "market")
+             or (keep / "all_products.json").exists())
             and run([py, "webapp/build_singlefile.py", "-o", str(site / "catalog" / "index.html"), "--strip"],
                     300, cwd=ROOT / "market")),
     }
